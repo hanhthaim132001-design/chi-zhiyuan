@@ -1,0 +1,3 @@
+CZ Orbit is a renamed character subset of Smiley Sans Oblique v2.0.1 by atelierAnchor.
+https://github.com/atelier-anchor/smiley-sans/releases/tag/v2.0.1
+Distributed under SIL Open Font License 1.1, see orbit-OFL.txt.

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-version="flux">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="迟致远，AI Skill 设计师、自动化流程设计师、AI 中台架构师与 AI 影像导演。通过真实的分镜、队列监控与成片返修案例，了解 AI 视频团队如何完成广告制作。">
+<title>迟致远 · 星云剧场 — AI 中台架构师与影像导演</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="beat.jpg">
+
+<link rel="preload" as="font" href="orbit.woff2" crossorigin type="font/woff2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editions.css">
+<script defer src="core.js"></script><script defer src="flux.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+<link rel="stylesheet" href="orbit.css">
+<script defer src="orbit.js"></script>
+</head>
+<body class="flux">
+<div id="cosmos" aria-hidden="true"><canvas id="sky"></canvas></div><div id="sparks" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.4a1.2 1.2 0 0 1 1.85-1l12.2 7.6a1.16 1.16 0 0 1 0 2L7.85 20.6A1.2 1.2 0 0 1 6 19.6Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.6" width="20" height="14.8" rx="2"/><path d="m3.5 6.7 8.5 6 8.5-6"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="iris" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="m16 2 8 14M28.1 9H12m16.1 14-8-14M16 30 8 16M3.9 23H20M3.9 9l8 14"/></symbol>
+</svg>
+<header id="bar">
+<div class="wrap barrow">
+<a class="logo" href="#home" aria-label="迟致远 · 首页"><svg><use href="#iris"/></svg> CZ<span>.studio</span></a>
+<nav aria-label="主导航" id="nav"><a class="current" href="#home">首页</a><a href="#craft">自动化流程</a><a href="#about">关于我</a><a href="#skills">Skill 库</a><a href="#works">影像作品</a><a href="#career">职业经历</a><a class="navContact" href="#contact">联系我</a></nav>
+<div class="tools"><button id="motion" aria-label="暂停动效" title="暂停动效"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.5v7m4-7v7" stroke-width="2"/></svg></button>
+<a class="contact" href="#contact">联系我</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><i></i><i></i></button>
+</div>
+</div>
+<div id="progress"></div>
+</header>
+<main>
+<section id="home" aria-label="星云剧场"><div id="ambient" aria-hidden="true"></div><div id="sculpture"><canvas id="nebula" aria-hidden="true"></canvas></div>
+ <div class="fluxTitle"><div>AI VIDEO　 /　 CREATIVE AUTOMATION</div>
+ <h1>Chi Zhiyuan</h1><p class="identity"><span>迟致远</span></p>
+ <div class="titles"><span>AI Skill 设计师</span><b>✦</b><span>自动化流程设计师</span><b>✦</b><span>AI 中台架构师</span><b>✦</b><span>AI 影像导演</span></div>
+ <section class="introLinks" aria-label="网站入口"><a href="#craft">探索自动化流程 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a><button data-film="reel"><svg><use href="#play"/></svg>播放作品集</button></section>
+ </div>
+ <div class="console wrap"><div id="shapes" role="group" aria-label="粒子形态"><button aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>星环</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 12C4-2-4 22 7 17 13 14 13 7 18 7 26 7 21 27 12 12Z"/></svg>纽结</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0"/></svg>流波</button></div>
+ <label class="speed">流速<input id="rate" type="range" aria-label="粒子运动速度" min="0" max="200" value="100"><output>1.0×</output></label></div></section>
+<section id="craft" class="chapter" aria-labelledby="processTitle">
+<div class="wrap">
+<div class="kicker"><span></span>AI VIDEO WORKFLOW</div>
+<div class="row"><h2 id="processTitle">AI 视频<span>自动化流程</span></h2><p class="lede">从不同项目里挑出七个制作环节，<br>看看哪些交给 Agent，哪些由我拍板。</p></div>
+<div id="tabs" role="tablist" aria-label="视频制作流程"><button aria-pressed="true" aria-controls="story visual">业务需求</button><button aria-pressed="false" aria-controls="story visual">制作流程拆解</button><button aria-pressed="false" aria-controls="story visual">自动化执行</button><button aria-pressed="false" aria-controls="story visual">质量控制</button><button aria-pressed="false" aria-controls="story visual">项目复盘</button><button aria-pressed="false" aria-controls="story visual">方法论沉淀</button><button aria-pressed="false" aria-controls="story visual">Skill 封装</button></div>
+<div class="study" id="stepPanel" role="tabpanel" tabindex="0">
+<div id="visual" class="caseview">
+<div id="cast" hidden><div class="castPic"><img loading="lazy" src="cast-ruby.webp" alt="Ruby 角色三视图"></div>
+<div id="characters" role="group" aria-label="查看角色三视图"><button aria-pressed="true">Ruby</button><button aria-pressed="false">Adrian</button><button aria-pressed="false">Nora</button></div></div>
+<div id="compare" hidden>
+<img src="final.jpg" loading="lazy" alt="调整后，台面换成红色瓶装产品">
+<div class="old"><img src="first.jpg" loading="lazy" alt="原始版本，台面还摆着浅色标签的产品"></div>
+<span class="before">修复前</span><span class="after">修复后</span>
+<div class="split"><i><svg viewBox="0 0 32 20"><path d="m10 5-5 5 5 5m12-10 5 5-5 5"/></svg></i></div>
+<input id="range" aria-label="调整修复前画面的占比" type="range" min="0" max="100" value="50">
+</div>
+<div id="board" hidden>
+<div class="stills"><img src="key1.webp" alt="对峙" loading="lazy"><img src="key2.webp" alt="实验室" loading="lazy"><img src="key3.webp" alt="计数器" loading="lazy"></div>
+<p>其中一支竖屏短片的三个关键画面</p>
+</div>
+<div id="queue">
+<div class="qHead"><small>生成队列　 /　 记录回放</small><button id="replay"><svg><use href="#play"/></svg><span>回放 29 轮</span></button></div>
+<div id="jobs"></div>
+<div class="qFoot"><p id="notice"></p><output id="tick" for="iter"></output></div>
+<input type="range" min="1" max="29" value="17" id="iter" aria-label="检查轮次">
+<div class="qMarks"><button data-round="1">第 1 轮</button><button data-round="17">第 17 轮</button><button data-round="29">第 29 轮</button></div>
+</div>
+
+<div id="frames" hidden>
+<div class="cuts"><div><img src="k-a.webp" loading="lazy" alt="开场参考"><span>开场</span></div><div><img src="k-b.webp" loading="lazy" alt="中段参考"><span>中段</span></div><div><img src="k-c.webp" loading="lazy" alt="片尾参考"><span>片尾</span></div><div><img src="fixed.jpg" loading="lazy" alt="成片画面"><span>成片</span></div></div>
+<p>另附 1 张产品图</p>
+<div id="pair" role="group" aria-label="参考图方案"><button aria-pressed="false">原方案 · 4 张</button><button aria-pressed="true">精简后 · 2 张</button></div>
+</div>
+<div id="decision" hidden>
+<div class="decisionImg"><img loading="lazy" src="k-a.webp" alt="固定机位首帧"><img loading="lazy" src="final.jpg" alt="转场补图后画面"></div>
+<div id="rule" role="group" aria-label="镜头类型"><button aria-pressed="true">固定机位</button><button aria-pressed="false">跨场景转场</button></div>
+<p id="ruletext"></p></div>
+<div id="pack" hidden>
+<div class="packName">分镜与复刻技能包</div>
+<div id="files" role="group" aria-label="查看封装示例"><button aria-pressed="true">关键帧制作 <small>keyframe-shoot</small></button><button aria-pressed="false">多语言分镜 <small>haiwai-chaifenjing</small></button><button aria-pressed="false">快剪节奏 <small>viral-fastcut</small></button></div>
+<p id="packText"></p></div></div>
+<div class="notes" id="story"></div>
+</div>
+</div></section>
+<section id="about" class="chapter" aria-labelledby="bioTitle">
+<div class="wrap">
+<div class="portrait">
+<div class="statement"><div class="eyeline">关于我 <i></i> ABOUT ME</div>
+<h2 id="bioTitle">从执导 AI 漫剧，<br>到搭建<span>视频中台。</span></h2>
+<div class="credit">江苏海洋大学　·　艺术设计硕士在读</div></div>
+<div class="voice"><p>我是迟致远，现任 AI 中台架构师，负责 AI 视频团队的搭建与交付。我从零组建了四人团队，带着第一次做视频的实习生，从拆解广告练到独立交片。</p>
+<p>作为自动化流程设计师，我会先跟着团队做一遍，记下哪一步最耗时间。比如做十条广告，反复切换项目查进度就很费神。把队列交给 Agent 后，我们能专心看动作、台词和产品有没有对上。</p>
+<p>我做 AI Skill 设计，常从一次返修开始。我们停在出错的那一帧，找出当时漏掉的判断。我把它写成带教案例和团队 SOP，再把可重复的步骤封装成 Skill。</p></div>
+</div>
+<div id="results" aria-labelledby="resultsTitle">
+<div class="eyeline"><h3 id="resultsTitle">核心业务成果</h3><i></i> TEAM PERFORMANCE</div>
+<div class="figures">
+<div class="metric"><div class="num" aria-label="AI 视频团队月均广告投放消耗，350万元"><span class="signum" aria-hidden="true"></span><strong data-target="350" aria-hidden="true">350</strong><span class="unit" aria-hidden="true">万元</span></div><p>AI 视频团队月均广告投放消耗</p></div><div class="metric"><div class="num" aria-label="单人日均视频产出时长，约400秒"><span class="signum" aria-hidden="true">约</span><strong data-target="400" aria-hidden="true">400</strong><span class="unit" aria-hidden="true">秒</span></div><p>单人日均视频产出时长</p></div><div class="metric"><div class="num" aria-label="视频素材每秒制作成本，0.25元 / 秒"><span class="signum" aria-hidden="true"></span><strong data-target="0.25" aria-hidden="true">0.25</strong><span class="unit" aria-hidden="true">元 / 秒</span></div><p>视频素材每秒制作成本</p></div>
+</div>
+<canvas id="ribbon" aria-hidden="true"></canvas></div>
+</div></section>
+<section id="skills" class="chapter"><div class="wrap"><div class="skills">
+<div class="skillhead"><div><div class="kicker"><span></span>SKILL LIBRARY</div><h2>我的 11 个常用 Skill</h2></div><p>点选技能，查看用法、交付和提效。</p></div>
+<div id="skillBody"><div id="skillButtons" role="group" aria-label="选择技能"></div><div id="skillNote" aria-live="polite"></div></div>
+</div></div>
+</section>
+<section id="works" class="chapter wrap">
+<div class="kicker"><span></span>SELECTED FILMS</div>
+<div class="row">
+<h2>影像作品</h2>
+<div class="filters" id="filters" role="group" aria-label="筛选作品">
+<button aria-pressed="true">全部</button><button aria-pressed="false">品牌视觉</button><button aria-pressed="false">团队短剧</button></div>
+</div>
+<div id="gallery"></div>
+<div class="more"><button id="expand" class="ghost" aria-expanded="false" aria-controls="gallery">展开全部作品</button></div>
+</section>
+<section id="career" class="chapter wrap">
+<div class="careerHead"><div class="eyeline">EXPERIENCE</div><h2>职业经历</h2><p>从动画制作、短视频编导到 AI 中台架构师</p></div>
+<div class="timeline">
+<details open><summary><time>2026.10 起</time>AI 中台架构师</summary><p>北京青颜博识健康管理有限公司</p><p>组建 AI 视频团队，带教生成师，搭建批量生产 Agent，并为内容团队做工具培训。</p></details>
+<details><summary><time>2026.06 — 09</time>信息流编导</summary><p>美容家（广州）生物科技有限公司</p><p>负责千川广告素材制作，把拆片、生成、剪辑和复核整理成新人能跟着练习的流程。</p></details>
+<details><summary><time>2026.03 — 06</time>短视频编导</summary><p>句场文化传媒（河南）有限公司</p><p>在千川短视频生产中引入 AI 工具，拆解单条制作成本，整理团队操作规范。</p></details>
+<details><summary><time>2025.11 — 2026.02</time>短视频导演</summary><p>北京阳阳得逸文化传媒有限公司</p><p>主导两部 AI 漫剧从制作到发行，带团队搭建动态漫和解说漫的制作流程。</p></details>
+<details><summary><time>2025.09 — 11</time>动画制作</summary><p>天津芸芸思道睿科技有限公司</p><p>搭建小说改编的制作分工，亲自处理多人场景与复杂运镜。</p></details>
+ </div>
+</section><section id="contact" class="chapter">
+<div class="wrap">
+<svg class="aperture" aria-hidden="true"><use href="#iris"/></svg>
+<div class="kicker">GET IN TOUCH</div>
+<h2>让想法动起来。</h2>
+<p>影像创作　 /　 工作流搭建　 /　 团队培训</p>
+<div class="actions"><a id="address" class="solid" href="mailto:3315879316@qq.com?subject=影像项目合作"><svg><use href="#mail"/></svg>3315879316@qq.com</a><button id="copyButton" class="ghost"><svg><use href="#copy"/></svg><span aria-live="polite">复制邮箱</span></button></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="logo" href="#home" aria-label="回到首页">CZ</a><small>© 2026 CHI ZHIYUAN</small><a href="#home">回到片头</a></footer>
+<dialog id="player" aria-labelledby="title">
+<div class="viewer">
+<div class="playerTop"><div><small id="type"></small><h3 id="title"></h3></div><button id="close" aria-label="关闭播放器" autofocus>×</button></div>
+<div class="screen"><video controls playsinline preload="none" aria-label="作品播放"></video><div id="problem" hidden>视频暂时无法加载 <button id="retry" class="ghost">重试</button></div></div>
+<div class="playerBottom"><p id="context"></p><button class="ghost" id="next">下一部</button></div>
+<div id="chapters" hidden></div>
+</div>
+</dialog>
+</body>
+</html>
