@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="迟致远，AI Skill 设计师、自动化流程设计师、AI 中台架构师与 AI 影像导演。通过真实的分镜、队列监控与成片返修案例，了解 AI 视频团队如何完成广告制作。">
+<meta name="description" content="迟致远，AI Skill 设计师、自动化流程设计师、AI 中台架构师与 AI 影像导演。通过复刻分镜、批量调度与团队带教案例，了解 AI 视频团队如何完成广告制作。">
 <title>迟致远 · 星云剧场 — AI 视频自动化与团队带教</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 
@@ -13,12 +13,12 @@
 <link rel="preload" as="font" href="orbit.woff2" crossorigin type="font/woff2">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="editions.css">
-<script defer src="core.js?v=6"></script><script defer src="flux.js"></script>
+<script defer src="core.js?v=7"></script><script defer src="flux.js"></script>
 <link rel="stylesheet" href="studio.css">
-<script defer src="studio.js"></script>
+<script defer src="studio.js?v=7"></script>
 <link rel="stylesheet" href="orbit.css">
-<script defer src="orbit.js?v=6"></script>
-<link rel="stylesheet" href="focus.css?v=6"></head>
+<script defer src="orbit.js?v=7"></script>
+<link rel="stylesheet" href="focus.css?v=7"></head>
 <body class="flux">
 <div id="cosmos" aria-hidden="true"><canvas id="sky"></canvas></div><div id="sparks" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,17 +53,15 @@
 <div class="wrap">
 <div class="kicker"><span></span>01　/　AUTOMATION</div>
 <div class="row"><h2 id="processTitle">广告复刻<span>自动化流程</span></h2><p class="lede">Agent 负责拆镜、排队和跟踪出片。<br>我把关人物动作、对白和产品露出。</p></div>
-<div id="tabs" role="tablist" aria-label="视频制作流程"><button aria-pressed="true" aria-controls="story visual">核对需求</button><button aria-pressed="false" aria-controls="story visual">拆镜分段</button><button aria-pressed="false" aria-controls="story visual">批量调度</button><button aria-pressed="false" aria-controls="story visual">转场验收</button><button aria-pressed="false" aria-controls="story visual">精简用图</button><button aria-pressed="false" aria-controls="story visual">带教复盘</button><button aria-pressed="false" aria-controls="story visual">Skill 封装</button></div>
+<div id="tabs" role="tablist" aria-label="视频制作流程"><button aria-pressed="true" aria-controls="story visual">核对需求</button><button aria-pressed="false" aria-controls="story visual">拆镜分段</button><button aria-pressed="false" aria-controls="story visual">批量调度</button><button aria-pressed="false" aria-controls="story visual">快剪拆镜</button><button aria-pressed="false" aria-controls="story visual">精简用图</button><button aria-pressed="false" aria-controls="story visual">带教复盘</button><button aria-pressed="false" aria-controls="story visual">Skill 封装</button></div>
 <div class="study" id="stepPanel" role="tabpanel" tabindex="0">
 <div id="visual" class="caseview">
 <div id="cast" hidden><div class="castPic"><img loading="lazy" src="cast-ruby.webp" alt="Ruby 角色三视图"></div>
 <div id="characters" role="group" aria-label="查看角色三视图"><button aria-pressed="true">Ruby</button><button aria-pressed="false">Adrian</button><button aria-pressed="false">Nora</button></div></div>
-<div id="compare" hidden>
-<img src="final.jpg" loading="lazy" alt="调整后，台面换成红色瓶装产品">
-<div class="old"><img src="first.jpg" loading="lazy" alt="原始版本，台面还摆着浅色标签的产品"></div>
-<span class="before">修复前</span><span class="after">修复后</span>
-<div class="split"><i><svg viewBox="0 0 32 20"><path d="m10 5-5 5 5 5m12-10 5 5-5 5"/></svg></i></div>
-<input id="range" aria-label="调整修复前画面的占比" type="range" min="0" max="100" value="50">
+<div id="fastcutDemo" hidden>
+<div class="seq"><img src="first.jpg?v=7" alt="快剪示意，角色 A 的镜头" loading="lazy"><div><small>01　/　角色 A</small><strong>先确定说话人</strong></div></div>
+<div class="seq"><img src="final.jpg?v=7" alt="快剪示意，角色 B 的镜头" loading="lazy"><div><small>02　/　角色 B</small><strong>再切人物反应</strong></div></div>
+<button class="linkplay" data-film="profile" data-at="20"><svg aria-hidden="true"><use href="#play"/></svg>看快剪 Skill 演示 <small>00:20</small></button>
 </div>
 <div id="board" hidden>
 <div class="stills"><img src="key1.webp" alt="对峙" loading="lazy"><img src="key2.webp" alt="实验室" loading="lazy"><img src="key3.webp" alt="计数器" loading="lazy"></div>
@@ -83,8 +81,8 @@
 <div id="pair" role="group" aria-label="参考图方案"><button aria-pressed="false">原方案 · 4 张</button><button aria-pressed="true">精简后 · 2 张</button></div>
 </div>
 <div id="decision" hidden>
-<div class="decisionImg"><img loading="lazy" src="k-a.webp" alt="固定机位首帧"><img loading="lazy" src="final.jpg" alt="转场补图后画面"></div>
-<div id="rule" role="group" aria-label="镜头类型"><button aria-pressed="true">固定机位</button><button aria-pressed="false">跨场景转场</button></div>
+<div class="decisionImg"><img loading="lazy" src="k-a.webp" alt="固定机位首帧"><img loading="lazy" src="cast-ruby.webp" alt="海外改编的角色三视图"></div>
+<div id="rule" role="group" aria-label="镜头类型"><button aria-pressed="true">固定机位</button><button aria-pressed="false">多语言改编</button></div>
 <p id="ruletext"></p></div>
 <div id="pack" hidden>
 <div class="packName">分镜与复刻技能包</div>
@@ -98,13 +96,13 @@
 <div class="portrait">
 <div class="statement"><div class="eyeline">02　/　TEAM MENTORING</div>
 <h2 id="bioTitle">带新人从零开始<br>到<span>独立交片</span></h2>
-<p class="mentorResult">我从零组建了 <strong>4 人</strong> AI 视频团队。<br>实习生单人日均产出 <strong>20+ 条</strong>。</p>
+<p class="mentorResult">我从零搭建了 <strong>10 人</strong> AI 视频团队。<br>实习生单人日均产出 <strong>20+ 条</strong>。</p>
 <button class="linkplay" data-film="profile" data-at="32"><svg aria-hidden="true"><use href="#play"/></svg>看带教片段 <small>00:32</small></button>
 </div>
 <div class="voice">
 <details name="lesson" open><summary>我先示范，拆一条广告</summary><p>第一遍先看故事。第二遍按时间码暂停，在同一张分镜表上写下谁在说话、手怎么动、产品在哪一秒出现。</p><a href="#craft" data-step="1">查看分镜交接案例 ↗</a></details>
-<details name="lesson"><summary>新人跟做，我带着逐帧复盘</summary><p>浴室转场时，演员手里的礼盒换对了，台面上却还是旧瓶子。我让新人把产品出现的位置逐个标出来，补一张关键帧，只重做约 4 秒。</p><a href="#craft" data-step="3">拖动查看修复前后 ↗</a></details>
-<details name="lesson"><summary>按 SOP 自检，独立交付</summary><p>交片前，新人按镜头编号核对动作、对白和产品。固定机位能减图就减，跨场景先查有没有漏换包装。验证过的做法写入 SOP，重复步骤封装成 Skill。</p><a href="#craft" data-step="6">查看团队技能包 ↗</a></details>
+<details name="lesson"><summary>新人跟做，我带着逐帧复盘</summary><p>我让新人先把脚本按说话人拆开，再给每句台词配动作、景别和镜头时长。我们逐镜回看，检查对白有没有配错人，反应镜头能不能接上。</p><a href="#craft" data-step="3">查看快剪分镜示例 ↗</a></details>
+<details name="lesson"><summary>按 SOP 自检，独立交付</summary><p>交片前，新人按镜头编号核对动作、对白和产品。固定机位精简重复参考图，海外改编逐句核对角色和语言。验证过的做法写入 SOP，重复步骤封装成 Skill。</p><a href="#craft" data-step="6">查看团队技能包 ↗</a></details>
 </div></div>
 <div id="results" aria-labelledby="resultsTitle">
 <div class="eyeline"><h3 id="resultsTitle">团队交付数据</h3><i></i> TEAM PERFORMANCE</div>
@@ -129,12 +127,12 @@
 <div class="more"><button id="expand" class="ghost" aria-expanded="false" aria-controls="gallery">展开全部作品</button></div>
 </section>
 <section id="career" class="chapter wrap">
-<div class="careerHead"><div class="eyeline">EXPERIENCE</div><h2>职业经历</h2><p>我是迟致远，从动画制作、AI 漫剧导演到信息流编导，现在负责 AI 视频中台和团队带教。</p><p>作为 AI Skill 设计师和自动化流程设计师，我把一线制作经验写进团队 SOP，再把重复工作交给 Agent。</p><p class="degree">江苏海洋大学 · 艺术设计硕士在读</p></div>
+<div class="careerHead"><div class="eyeline">EXPERIENCE</div><h2>职业经历</h2><p>我是迟致远，从动画制作、AI 漫剧导演到信息流编导，现在负责 AI 视频中台和团队带教。</p><p>作为 AI Skill 设计师和自动化流程设计师，我把一线制作经验写进团队 SOP，再把重复工作交给 Agent。</p><p>我从零开始运营 AI 自媒体账号，1 个月内全网粉丝超过 2 万。</p><p class="degree">江苏海洋大学 · 艺术设计硕士在读</p></div>
 <div class="timeline">
-<details open><summary><time>2026.10 起</time>AI 中台架构师</summary><p>北京青颜博识健康管理有限公司</p><p>组建 AI 视频团队，带教生成师，搭建批量生产 Agent，并为内容团队做工具培训。</p></details>
+<details open><summary><time>2026.10 起</time>AI 中台架构师</summary><p>北京青颜博识健康管理有限公司</p><p>从零搭建 10 人 AI 视频团队，带教生成师，搭建批量生产 Agent，并为内容团队做工具培训。</p></details>
 <details><summary><time>2026.06 — 09</time>信息流编导</summary><p>美容家（广州）生物科技有限公司</p><p>负责千川广告素材制作，把拆片、生成、剪辑和复核整理成新人能跟着练习的流程。</p></details>
 <details><summary><time>2026.03 — 06</time>短视频编导</summary><p>句场文化传媒（河南）有限公司</p><p>在千川短视频生产中引入 AI 工具，拆解单条制作成本，整理团队操作规范。</p></details>
-<details><summary><time>2025.11 — 2026.02</time>短视频导演</summary><p>北京阳阳得逸文化传媒有限公司</p><p>主导两部 AI 漫剧从制作到发行，带团队搭建动态漫和解说漫的制作流程。</p></details>
+<details><summary><time>2025.11 — 2026.02</time>短视频导演</summary><p>北京阳阳得逸文化传媒有限公司</p><p>指导两部漫剧，搭建动态漫与解说漫制作流程。</p></details>
 <details><summary><time>2025.09 — 11</time>动画制作</summary><p>天津芸芸思道睿科技有限公司</p><p>搭建小说改编的制作分工，亲自处理多人场景与复杂运镜。</p></details>
  </div>
 </section><section id="contact" class="chapter">

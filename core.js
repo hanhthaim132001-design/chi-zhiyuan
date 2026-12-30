@@ -15,7 +15,7 @@ const films=[
 ['6','镜子两边','团队短剧','01:01','在镜前和生活场景之间切换，重复同一个动作。'],
 ['8','家里的争论','团队短剧','01:02','家庭对话与产品特写交替。留意竖屏里的表情和字幕位置。']]
 const reel=['reel','迟致远 · 导演混剪','无声混剪','00:30','品牌视觉与团队短剧选段。选择下方章节可以直接跳转。']
-const profile=['profile','迟致远 · AI 视频自动化与团队带教','个人介绍片','01:00','从拆镜、批量生成到局部返修，再到带新人独立交片。点击章节跳转。']
+const profile=['profile','迟致远 · AI 视频自动化与团队带教','个人介绍片 · 480P','01:00','5 个复刻 Skill 如何配合，10 人团队如何交付。选择章节直接观看。']
 const wide=['profile','beat','reel','7','2','3']
 const find=id=>id==='profile'?profile:films.find(f=>f[0]===id)||reel
 let reelBuffer,reelPosition=0,chapterRequest=0
@@ -68,8 +68,8 @@ function show(id,at=0){
  $('#chapters').hidden=!['reel','profile'].includes(id)
  setParts(id)
  $('#next').textContent=id==='profile'?'看作品集':id==='reel'?'看正片':'下一部'
- vid.poster=''+(id==='reel'?'beat':id)+'.jpg'
- vid.src=(id==='reel'&&reelBuffer)||''+id+'.mp4'
+ vid.poster=id==='profile'?'profile.jpg?v=7':(id==='reel'?'beat':id)+'.jpg'
+ vid.src=id==='profile'?'profile.mp4?v=7-480p':(id==='reel'&&reelBuffer)||id+'.mp4'
  vid.setAttribute('aria-label',title);if(at>0)vid.currentTime=at
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
@@ -87,7 +87,7 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();if(document.activeElement===document.body)sourceButton?.focus({preventScroll:true});renderState()}
 vid.onerror=()=>{if(dlg.open&&vid.hasAttribute('src'))$('#problem').hidden=false}
 $('#retry').onclick=()=>show(playing)
-let parts=[];function setParts(id){$('#chapters').replaceChildren(); parts=id==='profile'?[[0,'开场'],[4,'职业经历'],[12,'复刻 SOP'],[24,'效果对比'],[32,'团队带教'],[48,'交付数据']]:[[0,'同一拍'],[7,'雨中送达'],[13,'横屏叙事'],[17,'竖屏群像'],[23,'表盘运镜']]
+let parts=[];function setParts(id){$('#chapters').replaceChildren(); parts=id==='profile'?[[0,'开场'],[4,'职业经历'],[12,'复刻 Skill'],[24,'批量生成'],[32,'团队带教'],[48,'交付数据']]:[[0,'同一拍'],[7,'雨中送达'],[13,'横屏叙事'],[17,'竖屏群像'],[23,'表盘运镜']]
 parts.forEach(([sec,name])=>{
  const el=document.createElement('button')
  el.textContent='00:'+String(sec).padStart(2,'0')+' '+name
@@ -120,7 +120,6 @@ function markPart(){
 }
 vid.ontimeupdate=markPart
 vid.onseeked=markPart
-$('#range').oninput=e=>{$('#compare').style.setProperty('--part',e.target.value+'%');$('.before').style.opacity=e.target.value<25?0:1;$('.after').style.opacity=e.target.value>75?0:1}
 function historyFrame(){
  const end=[12,29,22,16,17,27,25,17,28,27],n=+$('#iter').value
  if($('#replay')){
@@ -146,7 +145,7 @@ const skills=[
  ["特效分镜","benchmark-split-fx","让每句话都有画面","给对标片、人物图和产品图，逐句拆台词。","一份文字分镜，写清人物动作、道具变化和特效位置。","在生成前就能查出哪句台词还没有对应画面。"],
  ["快剪节奏","viral-fastcut","先看说话人，再排镜头","给双人脚本，按约 45 秒一段划分节奏。","逐镜标注说话人、动作、景别和声音要求。","立冬稿分成 18 镜和 27 镜两段，改后半段的节奏就不用重排前半段。"],
  ["多语言改编","haiwai-chaifenjing","把角色和语言分开处理","给剧情片、角色片、产品资料和目标语言。","沿用第一条片的剧情，换用第二条片的角色，交付单语分镜和角色三视图。","各语言分开交稿，减少译文清理。角色造型也能沿用。"],
- ["需求表制作","dingtalk-req-libtv","把一行需求变成镜头清单","指定需求表的一行，标清要换的产品和要保留的细节。","先列场景与产品露出点，再定参考图，交付视频和质检单。","同一机位少做重复图，换场单独核对台面和背景，减少返工。"],
+ ["需求表制作","dingtalk-req-libtv","把一行需求变成镜头清单","指定需求表的一行，标清要换的产品和要保留的细节。","先列场景与产品露出点，再定参考图，交付视频和质检单。","需求、分镜和交付文件使用同一编号，减少手工查找。"],
  ["制作与验片","libtv-video-studio","为不同改动选择起点","给已有脚本、分镜或成片，说明是补镜、改编还是只验片。","从指定步骤开始，逐项记录声音、台词、产品和镜头衔接的问题。","保留已通过的段落，出错的镜头单独补做。"],
  ["提交核价","libtv-zero-credit","确认价格和入队状态","限定使用平台标注的零积分选项，价格不符就暂停。","先核价，提交后再回读任务编号和入队状态。","将提交和入队分开确认，发现被退回的任务，避免重复发起。"],
  ["队列调度","libtv-queue-autoresume","把盯进度交给工具","给任务清单和检查间隔，先查看整个账号的队列。","满队暂停，有空位再提交，逐轮记录进度和异常。","不用在多个画布间反复切换，制作人只需处理异常和验片。"]]

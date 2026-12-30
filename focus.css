@@ -115,3 +115,12 @@
 }
 @media(min-width:851px){.flux #about h2{font-size:clamp(2rem,4vw,5.7rem)}}
 
+
+#fastcutDemo{width:min(92%,570px);margin:auto;display:grid;gap:clamp(10px,1.1vw,20px);padding:12px 0}
+#fastcutDemo[hidden]{display:none}
+#fastcutDemo .seq{display:flex;align-items:center;gap:5%;line-height:1.55}
+#fastcutDemo img{width:45%;height:auto;border-radius:7px}
+#fastcutDemo .seq small{font-size:.86rem;letter-spacing:.065em;color:var(--lite)}
+#fastcutDemo strong{display:block;font:400 clamp(1.08rem,1.56vw,1.7rem)/1.7 var(--head)}
+#fastcutDemo .linkplay{justify-self:center;font-size:.94rem}
+@media(max-width:600px){#fastcutDemo{width:94%}#fastcutDemo .linkplay{font-size:.85rem}#fastcutDemo strong{font-size:1rem}#fastcutDemo .seq small{font-size:.76rem}}
