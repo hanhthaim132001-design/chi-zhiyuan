@@ -6,19 +6,19 @@
 <meta name="theme-color" content="#050505">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="迟致远，AI Skill 设计师、自动化流程设计师、AI 中台架构师与 AI 影像导演。通过真实的分镜、队列监控与成片返修案例，了解 AI 视频团队如何完成广告制作。">
-<title>迟致远 · 星云剧场 — AI 中台架构师与影像导演</title>
+<title>迟致远 · 星云剧场 — AI 视频自动化与团队带教</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="beat.jpg">
+
 
 <link rel="preload" as="font" href="orbit.woff2" crossorigin type="font/woff2">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="editions.css">
-<script defer src="core.js"></script><script defer src="flux.js"></script>
+<script defer src="core.js?v=6"></script><script defer src="flux.js"></script>
 <link rel="stylesheet" href="studio.css">
 <script defer src="studio.js"></script>
 <link rel="stylesheet" href="orbit.css">
-<script defer src="orbit.js"></script>
-</head>
+<script defer src="orbit.js?v=6"></script>
+<link rel="stylesheet" href="focus.css?v=6"></head>
 <body class="flux">
 <div id="cosmos" aria-hidden="true"><canvas id="sky"></canvas></div><div id="sparks" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +31,7 @@
 <header id="bar">
 <div class="wrap barrow">
 <a class="logo" href="#home" aria-label="迟致远 · 首页"><svg><use href="#iris"/></svg> CZ<span>.studio</span></a>
-<nav aria-label="主导航" id="nav"><a class="current" href="#home">首页</a><a href="#craft">自动化流程</a><a href="#about">关于我</a><a href="#skills">Skill 库</a><a href="#works">影像作品</a><a href="#career">职业经历</a><a class="navContact" href="#contact">联系我</a></nav>
+<nav aria-label="主导航" id="nav"><a class="current" href="#home">首页</a><a href="#craft">自动化流程</a><a href="#about">团队带教</a><a href="#skills">Skill 库</a><a href="#works">影像作品</a><a href="#career">职业经历</a><a class="navContact" href="#contact">联系我</a></nav>
 <div class="tools"><button id="motion" aria-label="暂停动效" title="暂停动效"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.5v7m4-7v7" stroke-width="2"/></svg></button>
 <a class="contact" href="#contact">联系我</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><i></i><i></i></button>
@@ -41,18 +41,19 @@
 </header>
 <main>
 <section id="home" aria-label="星云剧场"><div id="ambient" aria-hidden="true"></div><div id="sculpture"><canvas id="nebula" aria-hidden="true"></canvas></div>
- <div class="fluxTitle"><div>AI VIDEO　 /　 CREATIVE AUTOMATION</div>
- <h1>Chi Zhiyuan</h1><p class="identity"><span>迟致远</span></p>
- <div class="titles"><span>AI Skill 设计师</span><b>✦</b><span>自动化流程设计师</span><b>✦</b><span>AI 中台架构师</span><b>✦</b><span>AI 影像导演</span></div>
- <section class="introLinks" aria-label="网站入口"><a href="#craft">探索自动化流程 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a><button data-film="reel"><svg><use href="#play"/></svg>播放作品集</button></section>
- </div>
- <div class="console wrap"><div id="shapes" role="group" aria-label="粒子形态"><button aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>星环</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 12C4-2-4 22 7 17 13 14 13 7 18 7 26 7 21 27 12 12Z"/></svg>纽结</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0"/></svg>流波</button></div>
- <label class="speed">流速<input id="rate" type="range" aria-label="粒子运动速度" min="0" max="200" value="100"><output>1.0×</output></label></div></section>
+ <div class="fluxTitle">
+<p class="nameMark">迟致远 <em>Chi Zhiyuan</em></p>
+<h1><a href="#craft">AI 视频自动化</a><i>×</i><a href="#about">团队带教</a></h1>
+<p class="promise"><span>我搭建广告复刻流程，</span><span>也带零经验的新人独立交片。</span></p>
+<section class="introLinks" aria-label="网站入口"><button data-film="profile"><svg aria-hidden="true"><use href="#play"/></svg>看个人介绍片 <span>01:00</span></button></section>
+</div>
+<div class="console wrap"><a href="#craft" class="descend">探索复刻 SOP <span>↓</span></a><details class="tune"><summary>星空设置</summary><div class="adjust"><div id="shapes" role="group" aria-label="粒子形态"><button aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>星环</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 12C4-2-4 22 7 17 13 14 13 7 18 7 26 7 21 27 12 12Z"/></svg>纽结</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0"/></svg>流波</button></div>
+ <label class="speed">流速<input id="rate" type="range" aria-label="粒子运动速度" min="0" max="200" value="100"><output>1.0×</output></label></div></details></div></section>
 <section id="craft" class="chapter" aria-labelledby="processTitle">
 <div class="wrap">
-<div class="kicker"><span></span>AI VIDEO WORKFLOW</div>
-<div class="row"><h2 id="processTitle">AI 视频<span>自动化流程</span></h2><p class="lede">从不同项目里挑出七个制作环节，<br>看看哪些交给 Agent，哪些由我拍板。</p></div>
-<div id="tabs" role="tablist" aria-label="视频制作流程"><button aria-pressed="true" aria-controls="story visual">业务需求</button><button aria-pressed="false" aria-controls="story visual">制作流程拆解</button><button aria-pressed="false" aria-controls="story visual">自动化执行</button><button aria-pressed="false" aria-controls="story visual">质量控制</button><button aria-pressed="false" aria-controls="story visual">项目复盘</button><button aria-pressed="false" aria-controls="story visual">方法论沉淀</button><button aria-pressed="false" aria-controls="story visual">Skill 封装</button></div>
+<div class="kicker"><span></span>01　/　AUTOMATION</div>
+<div class="row"><h2 id="processTitle">广告复刻<span>自动化流程</span></h2><p class="lede">Agent 负责拆镜、排队和跟踪出片。<br>我把关人物动作、对白和产品露出。</p></div>
+<div id="tabs" role="tablist" aria-label="视频制作流程"><button aria-pressed="true" aria-controls="story visual">核对需求</button><button aria-pressed="false" aria-controls="story visual">拆镜分段</button><button aria-pressed="false" aria-controls="story visual">批量调度</button><button aria-pressed="false" aria-controls="story visual">转场验收</button><button aria-pressed="false" aria-controls="story visual">精简用图</button><button aria-pressed="false" aria-controls="story visual">带教复盘</button><button aria-pressed="false" aria-controls="story visual">Skill 封装</button></div>
 <div class="study" id="stepPanel" role="tabpanel" tabindex="0">
 <div id="visual" class="caseview">
 <div id="cast" hidden><div class="castPic"><img loading="lazy" src="cast-ruby.webp" alt="Ruby 角色三视图"></div>
@@ -95,29 +96,32 @@
 <section id="about" class="chapter" aria-labelledby="bioTitle">
 <div class="wrap">
 <div class="portrait">
-<div class="statement"><div class="eyeline">关于我 <i></i> ABOUT ME</div>
-<h2 id="bioTitle">从执导 AI 漫剧，<br>到搭建<span>视频中台。</span></h2>
-<div class="credit">江苏海洋大学　·　艺术设计硕士在读</div></div>
-<div class="voice"><p>我是迟致远，现任 AI 中台架构师，负责 AI 视频团队的搭建与交付。我从零组建了四人团队，带着第一次做视频的实习生，从拆解广告练到独立交片。</p>
-<p>作为自动化流程设计师，我会先跟着团队做一遍，记下哪一步最耗时间。比如做十条广告，反复切换项目查进度就很费神。把队列交给 Agent 后，我们能专心看动作、台词和产品有没有对上。</p>
-<p>我做 AI Skill 设计，常从一次返修开始。我们停在出错的那一帧，找出当时漏掉的判断。我把它写成带教案例和团队 SOP，再把可重复的步骤封装成 Skill。</p></div>
+<div class="statement"><div class="eyeline">02　/　TEAM MENTORING</div>
+<h2 id="bioTitle">带新人从零开始<br>到<span>独立交片</span></h2>
+<p class="mentorResult">我从零组建了 <strong>4 人</strong> AI 视频团队。<br>实习生单人日均产出 <strong>20+ 条</strong>。</p>
+<button class="linkplay" data-film="profile" data-at="32"><svg aria-hidden="true"><use href="#play"/></svg>看带教片段 <small>00:32</small></button>
 </div>
+<div class="voice">
+<details name="lesson" open><summary>我先示范，拆一条广告</summary><p>第一遍先看故事。第二遍按时间码暂停，在同一张分镜表上写下谁在说话、手怎么动、产品在哪一秒出现。</p><a href="#craft" data-step="1">查看分镜交接案例 ↗</a></details>
+<details name="lesson"><summary>新人跟做，我带着逐帧复盘</summary><p>浴室转场时，演员手里的礼盒换对了，台面上却还是旧瓶子。我让新人把产品出现的位置逐个标出来，补一张关键帧，只重做约 4 秒。</p><a href="#craft" data-step="3">拖动查看修复前后 ↗</a></details>
+<details name="lesson"><summary>按 SOP 自检，独立交付</summary><p>交片前，新人按镜头编号核对动作、对白和产品。固定机位能减图就减，跨场景先查有没有漏换包装。验证过的做法写入 SOP，重复步骤封装成 Skill。</p><a href="#craft" data-step="6">查看团队技能包 ↗</a></details>
+</div></div>
 <div id="results" aria-labelledby="resultsTitle">
-<div class="eyeline"><h3 id="resultsTitle">核心业务成果</h3><i></i> TEAM PERFORMANCE</div>
+<div class="eyeline"><h3 id="resultsTitle">团队交付数据</h3><i></i> TEAM PERFORMANCE</div>
 <div class="figures">
 <div class="metric"><div class="num" aria-label="AI 视频团队月均广告投放消耗，350万元"><span class="signum" aria-hidden="true"></span><strong data-target="350" aria-hidden="true">350</strong><span class="unit" aria-hidden="true">万元</span></div><p>AI 视频团队月均广告投放消耗</p></div><div class="metric"><div class="num" aria-label="单人日均视频产出时长，约400秒"><span class="signum" aria-hidden="true">约</span><strong data-target="400" aria-hidden="true">400</strong><span class="unit" aria-hidden="true">秒</span></div><p>单人日均视频产出时长</p></div><div class="metric"><div class="num" aria-label="视频素材每秒制作成本，0.25元 / 秒"><span class="signum" aria-hidden="true"></span><strong data-target="0.25" aria-hidden="true">0.25</strong><span class="unit" aria-hidden="true">元 / 秒</span></div><p>视频素材每秒制作成本</p></div>
 </div>
 <canvas id="ribbon" aria-hidden="true"></canvas></div>
 </div></section>
 <section id="skills" class="chapter"><div class="wrap"><div class="skills">
-<div class="skillhead"><div><div class="kicker"><span></span>SKILL LIBRARY</div><h2>我的 11 个常用 Skill</h2></div><p>点选技能，查看用法、交付和提效。</p></div>
+<div class="skillhead"><div><div class="kicker"><span></span>SKILL LIBRARY</div><h2>复刻流程里的 11 个 Skill</h2></div><p>点选技能，查看输入、交付物和实际案例。</p></div>
 <div id="skillBody"><div id="skillButtons" role="group" aria-label="选择技能"></div><div id="skillNote" aria-live="polite"></div></div>
 </div></div>
 </section>
 <section id="works" class="chapter wrap">
 <div class="kicker"><span></span>SELECTED FILMS</div>
 <div class="row">
-<h2>影像作品</h2>
+<div class="reelEntry"><h2>影像作品</h2><button class="linkplay" data-film="reel"><svg aria-hidden="true"><use href="#play"/></svg>播放作品集 <small>00:30</small></button></div>
 <div class="filters" id="filters" role="group" aria-label="筛选作品">
 <button aria-pressed="true">全部</button><button aria-pressed="false">品牌视觉</button><button aria-pressed="false">团队短剧</button></div>
 </div>
@@ -125,7 +129,7 @@
 <div class="more"><button id="expand" class="ghost" aria-expanded="false" aria-controls="gallery">展开全部作品</button></div>
 </section>
 <section id="career" class="chapter wrap">
-<div class="careerHead"><div class="eyeline">EXPERIENCE</div><h2>职业经历</h2><p>从动画制作、短视频编导到 AI 中台架构师</p></div>
+<div class="careerHead"><div class="eyeline">EXPERIENCE</div><h2>职业经历</h2><p>我是迟致远，从动画制作、AI 漫剧导演到信息流编导，现在负责 AI 视频中台和团队带教。</p><p>作为 AI Skill 设计师和自动化流程设计师，我把一线制作经验写进团队 SOP，再把重复工作交给 Agent。</p><p class="degree">江苏海洋大学 · 艺术设计硕士在读</p></div>
 <div class="timeline">
 <details open><summary><time>2026.10 起</time>AI 中台架构师</summary><p>北京青颜博识健康管理有限公司</p><p>组建 AI 视频团队，带教生成师，搭建批量生产 Agent，并为内容团队做工具培训。</p></details>
 <details><summary><time>2026.06 — 09</time>信息流编导</summary><p>美容家（广州）生物科技有限公司</p><p>负责千川广告素材制作，把拆片、生成、剪辑和复核整理成新人能跟着练习的流程。</p></details>
@@ -137,9 +141,9 @@
 <div class="wrap">
 <svg class="aperture" aria-hidden="true"><use href="#iris"/></svg>
 <div class="kicker">GET IN TOUCH</div>
-<h2>让想法动起来。</h2>
-<p>影像创作　 /　 工作流搭建　 /　 团队培训</p>
-<div class="actions"><a id="address" class="solid" href="mailto:3315879316@qq.com?subject=影像项目合作"><svg><use href="#mail"/></svg>3315879316@qq.com</a><button id="copyButton" class="ghost"><svg><use href="#copy"/></svg><span aria-live="polite">复制邮箱</span></button></div>
+<h2>联系迟致远</h2>
+<p>AI 视频自动化　 /　 团队带教　 /　 影像合作</p>
+<div class="contacts"><div class="actions"><a href="tel:17353888170" id="phone" aria-label="拨打电话 17353888170"><small>手机</small>173 5388 8170</a><button id="copyPhone" class="ghost"><span aria-live="polite">复制号码</span></button></div><div class="actions"><a id="address" href="mailto:3315879316@qq.com?subject=影像项目合作"><svg><use href="#mail"/></svg><small>邮箱</small><span>3315879316@qq.com</span></a><button id="copyButton" class="ghost"><svg><use href="#copy"/></svg><span aria-live="polite">复制邮箱</span></button></div></div>
 </div>
 </section>
 </main>

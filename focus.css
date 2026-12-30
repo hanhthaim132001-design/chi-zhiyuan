@@ -1,0 +1,117 @@
+/* 06 — two editorial priorities */
+.flux #sky{opacity:.61}
+.flux #sculpture{opacity:.79}
+.flux #sculpture:after{background:radial-gradient(ellipse 41% 40% at center,#070514fc,#08051195 60%,transparent 97%),linear-gradient(#07061475,transparent 29%,transparent 76%,#0805119e)}
+.flux .fluxTitle{width:100%;padding:0 4vw}
+.flux .fluxTitle:before{inset:-24% -2%;background:radial-gradient(ellipse closest-side,#080615f0,#0a0815a1 72%,transparent)}
+.flux .nameMark{font:400 clamp(1.27rem,1.88vw,2.3rem)/1.4 var(--head);display:flex;align-items:center;justify-content:center;gap:.6em;letter-spacing:.1em;color:#fff0df}
+.nameMark em{font:italic 500 1.34em/1 Display,Georgia,serif;letter-spacing:-.035em}
+.flux #home .fluxTitle h1{display:flex;align-items:center;justify-content:center;gap:.31em;color:#fff9f1;font:400 clamp(3.5rem,min(6.1vw,11svh),8.1rem)/1.22 var(--head);padding:0;margin:.35em 0 .3em;letter-spacing:.02em;overflow:visible}
+.fluxTitle h1 i{font:italic 400 .59em Display,Georgia,serif;color:#ffe4cf}
+.fluxTitle h1 a{pointer-events:auto;display:inline-block;position:relative;text-shadow:0 5px 24px #10091d}
+.fluxTitle h1 a:after{content:"";position:absolute;bottom:-.095em;left:0;width:100%;height:2px;background:linear-gradient(95deg,#ffdfa7,#ff9db8,#bca8ff);transform:scaleX(0);transition:transform .32s}
+.fluxTitle h1 a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.fluxTitle .promise{font:400 clamp(1rem,1.4vw,1.6rem)/1.68 "Microsoft YaHei",sans-serif;color:#ede8f0;letter-spacing:.064em}
+.flux .introLinks{display:flex;justify-content:center;align-items:center;margin:clamp(28px,4.3vh,56px) auto 0;width:max-content}
+.flux #home .introLinks button{border:0;height:clamp(52px,4.1vw,68px);font:600 clamp(1rem,1.12vw,1.25rem) "Microsoft YaHei",sans-serif;color:#231427;padding-inline:1.58em;gap:.75em;background:linear-gradient(108deg,#ffdab9,#fff8f1 52%,#e6d4ff);box-shadow:0 3px 40px #ffc6b327}
+.introLinks button span{font:500 .91em Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.055em;padding-left:.85em;border-left:1px solid #614d645e}
+.flux #home .introLinks button:hover{box-shadow:0 3px 48px #ffb7c963;transform:translateY(-3px)}
+.flux .console{flex-direction:row;bottom:4%;z-index:3;align-items:center;color:#e4dbe9;font:400 .925rem/1.45 var(--head)}
+.console .tune{position:relative;border:0;padding:0}
+.tune summary{cursor:pointer;list-style:none;font:inherit;display:flex;align-items:center;gap:.6em;padding:12px 0;color:#cec5d5}
+.tune summary:before{content:'✧';font-size:1.22rem;color:#ffd4a7}
+.tune summary::-webkit-details-marker,.voice summary::-webkit-details-marker{display:none}
+.tune summary:after{display:none}
+.tune .adjust{position:absolute;right:0;bottom:100%;background:#0d0a1ae8;border:1px solid #fff3;backdrop-filter:blur(18px);padding:12px 14px;border-radius:23px;width:max-content}
+.tune .speed{margin:6px auto 0;justify-content:center}
+.descend span{padding-left:.5em;color:#ffd0ad}
+.flux .kicker,.flux .eyeline{letter-spacing:.16em}
+#craft .lede{text-wrap:balance}
+#about .statement .mentorResult{font:400 clamp(1.03rem,1.25vw,1.5rem)/1.87 "Microsoft YaHei",sans-serif;color:var(--silver);letter-spacing:.016em}
+.mentorResult strong{font-size:1.22em;color:#ffd1a9}
+.flux #about h2{line-height:1.28;margin:.4em 0 .36em}
+.flux .linkplay{display:inline-flex;align-items:center;gap:11px;font-size:1rem;color:#ffe0c3;border-bottom:1px solid #ffdfc370;border-radius:0;padding:8px 0;transition:color .25s}
+.linkplay small{color:#cdc0d5;font:400 .9em Arial,sans-serif;letter-spacing:.07em}
+.linkplay svg,.introLinks svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.linkplay:hover,.voice a:hover,.descend:hover,.tune summary:hover{color:white}
+.statement .linkplay{margin-top:22px}
+#about .voice{counter-reset:steps}
+.voice details{counter-increment:steps;border:0;border-top:1px solid #fff3;margin:0;padding:0}
+.voice details:last-child{border-bottom:1px solid #fff3}
+.voice summary{cursor:pointer;display:flex;align-items:center;gap:.7em;list-style:none;padding:1em 0;color:var(--silver);font:400 clamp(1.35rem,1.78vw,2.2rem)/1.42 var(--head)}
+.voice summary:before{content:'0'counter(steps);color:#ffc2a6;font:italic 500 1.03em/1 Display,Georgia}
+.voice summary:after{content:'+';font:300 1.05em/1 Arial;margin-left:auto}
+.voice details[open] summary:after{content:'−'}
+.voice details[open] summary{color:#ffd3bf}
+.voice details p{margin:0 0 13px;line-height:1.88;color:#dcd6e3}
+.voice a{color:#ffcbbb;font-size:.95em;margin-bottom:1.4em;display:inline-block}
+.flux #craft,.flux #about{scroll-margin-top:0}
+.flux .reelEntry{display:flex;align-items:center;gap:clamp(20px,2vw,40px)}
+#career .careerHead p+p{margin-top:1.2em}
+.flux #contact .contacts{width:min(100%,570px);margin:32px auto 0;text-align:left;border-bottom:1px solid #fff3}
+.flux #contact .actions{width:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:14px 2px;border-top:1px solid #fff3;margin:0}
+.contacts a{display:flex;align-items:center;gap:28px;font:500 clamp(1.19rem,1.65vw,1.68rem)/1.46 Arial,sans-serif;letter-spacing:.015em;color:var(--silver)}
+.contacts a:hover{color:#ffdab0}
+.contacts a small{font:400 1rem var(--head);letter-spacing:.12em;color:#d0bfd4}
+.contacts #phone{letter-spacing:.045em}
+.contacts .ghost{font:400 .95rem "Microsoft YaHei",sans-serif;min-width:110px;min-height:42px;height:44px;padding:0 12px}
+#chapters:not([hidden]){flex-wrap:wrap}
+#chapters button{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1050px){.flux .reelEntry{gap:16px}.flux .reelEntry .linkplay{font-size:.92rem}.reelEntry small{display:none}.flux nav{gap:1.4vw}.flux nav a{font-size:.91rem}.flux .tune .adjust{max-width:89vw}.flux .tune .adjust #shapes button{padding:0 12px}}
+@media(max-width:850px){
+.flux #home .fluxTitle h1{font-size:7.4vw}
+.flux .console{bottom:3%}
+.flux .nameMark{font-size:1.32rem}
+.flux #about .portrait{display:block}
+#about .voice{margin-top:34px}
+.flux #about .voice summary{font-size:1.38rem}
+.flux #about .statement h2 br{display:none}
+.flux .open nav{gap:0}
+.flux .open nav a{font-size:1.15rem}
+}
+@media(max-width:640px){
+.flux #home .fluxTitle h1{flex-direction:column;gap:0;font-size:clamp(2.4rem,min(12.8vw,8.4svh),4.5rem);line-height:1.33;margin:.48em auto .38em}
+.flux #home .fluxTitle h1 i{display:none}
+.fluxTitle h1 a:last-child{background:linear-gradient(110deg,#ffdeac,#ffb1be,#ded0ff);background-clip:text;color:transparent;text-shadow:none}
+.flux .fluxTitle .nameMark{font-size:1.1rem}
+.flux .fluxTitle .promise{width:16em;max-width:90vw;font-size:clamp(.94rem,4vw,1.17rem);letter-spacing:.02em;line-height:1.68;text-wrap:balance}
+.flux .fluxTitle{bottom:0}
+.flux #home .introLinks button{height:48px;font-size:.97rem}
+.flux .console{font-size:.86rem;bottom:max(2.4%,env(safe-area-inset-bottom))}
+.flux .tune .adjust{padding:10px}.flux .tune .adjust #shapes button{font-size:.87rem;padding:0 9px}
+.flux .reelEntry{justify-content:space-between;width:100%}
+.flux #about .statement h2 br{display:block}
+.flux #about .voice summary{font-size:clamp(1.15rem,5.1vw,1.45rem);gap:.52em}
+#about .statement .mentorResult{font-size:1.02rem}
+.contacts a,.contacts #phone{font-size:clamp(.95rem,4.55vw,1.35rem);display:block;letter-spacing:.006em}
+.contacts a small{display:block;font-size:.8rem;margin-bottom:.32em}
+.contacts .ghost{min-width:90px;height:38px;min-height:38px;font-size:.83rem;padding:0 8px}
+.flux #contact .actions{padding:12px 0}
+.flux #contact p{letter-spacing:0;font-size:.84rem}
+#contact .contacts{margin-top:18px}
+.flux #skills h2{font-size:clamp(1.62rem,6.9vw,2.62rem)}
+.flux #processTitle{font-size:clamp(1.95rem,8.9vw,3rem)}
+.flux #craft .lede{font-size:.94rem;line-height:1.78}
+}
+@media(prefers-reduced-motion:reduce){.fluxTitle h1 a:after{transition:none}}
+@media(forced-colors:active){.fluxTitle h1 a:last-child{color:CanvasText}}
+
+
+.contacts .actions svg{display:none}
+@media(min-width:851px){.flux #chapters button{padding:7px 12px}}
+
+
+.fluxTitle .nameMark,.fluxTitle .promise{margin-inline:auto;text-align:center}
+.flux #home .fluxTitle .nameMark{width:fit-content;position:static}
+.fluxTitle .promise span{display:inline-block}
+.fluxTitle .promise span:last-child{margin-right:-.7em}
+.flux #home .fluxTitle .promise{width:auto;max-width:90vw}
+@media(max-width:600px){
+#player #chapters:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#player #chapters button{justify-content:center;padding:9px 4px;font-size:clamp(.76rem,3.56vw,.94rem)}
+.flux #about .statement h2{font-size:clamp(1.92rem,9.25vw,3.75rem)}
+.fluxTitle .promise span:first-child{margin-right:-.8em}
+.flux #home .fluxTitle .promise span{display:block}
+}
+@media(min-width:851px){.flux #about h2{font-size:clamp(2rem,4vw,5.7rem)}}
+

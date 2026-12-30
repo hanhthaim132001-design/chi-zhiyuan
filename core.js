@@ -15,8 +15,9 @@ const films=[
 ['6','镜子两边','团队短剧','01:01','在镜前和生活场景之间切换，重复同一个动作。'],
 ['8','家里的争论','团队短剧','01:02','家庭对话与产品特写交替。留意竖屏里的表情和字幕位置。']]
 const reel=['reel','迟致远 · 导演混剪','无声混剪','00:30','品牌视觉与团队短剧选段。选择下方章节可以直接跳转。']
-const wide=['beat','reel','7','2','3']
-const find=id=>films.find(f=>f[0]===id)||reel
+const profile=['profile','迟致远 · AI 视频自动化与团队带教','个人介绍片','01:00','从拆镜、批量生成到局部返修，再到带新人独立交片。点击章节跳转。']
+const wide=['profile','beat','reel','7','2','3']
+const find=id=>id==='profile'?profile:films.find(f=>f[0]===id)||reel
 let reelBuffer,reelPosition=0,chapterRequest=0
 let active=films,expanded=false,playing,playlist=films,delay,pv,sourceButton
 function stopPreview(){
@@ -55,7 +56,7 @@ function group(selector,cb){const all=$$(selector+' button');all.forEach((btn,i)
 group('#filters',(i,b)=>{active=films.filter(f=>!i||f[2]===b.textContent);expanded=false;gallery()})
 $('#expand').onclick=()=>{expanded=!expanded;gallery();if(!expanded)$('#works').scrollIntoView();else $$('.poster')[6]?.focus({preventScroll:true})}
 gallery()
-function show(id){
+function show(id,at=0){
  stopPreview()
  playing=id;chapterRequest++;reelPosition=0
  const [,title,type,duration,desc]=find(id)
@@ -63,12 +64,13 @@ function show(id){
  $('#title').textContent=title
  $('#context').textContent=desc
  $('#problem').hidden=true
- $('.viewer').className='viewer '+(!wide.includes(id)?'portrait':id==='reel'?'reel':'')
- $('#chapters').hidden=id!=='reel'
- $('#next').textContent=id==='reel'?'看正片':'下一部'
+ $('.viewer').className='viewer '+(!wide.includes(id)?'portrait':['reel','profile'].includes(id)?'reel':'')
+ $('#chapters').hidden=!['reel','profile'].includes(id)
+ setParts(id)
+ $('#next').textContent=id==='profile'?'看作品集':id==='reel'?'看正片':'下一部'
  vid.poster=''+(id==='reel'?'beat':id)+'.jpg'
  vid.src=(id==='reel'&&reelBuffer)||''+id+'.mp4'
- vid.setAttribute('aria-label',title)
+ vid.setAttribute('aria-label',title);if(at>0)vid.currentTime=at
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
  vid.play().catch(()=>{})
@@ -77,15 +79,15 @@ function show(id){
 document.addEventListener('click',e=>{
  const hit=e.target.closest('[data-film]')
  if(!hit)return
- sourceButton=hit;playlist=hit.classList.contains('poster')?active:films;show(hit.dataset.film)
+ sourceButton=hit;playlist=hit.classList.contains('poster')?active:films;show(hit.dataset.film,Number(hit.dataset.at||0))
 })
-$('#next').onclick=()=>show(playing==='reel'?['beat','7','3','1','sixty'][currentPart()]:playlist[(playlist.findIndex(f=>f[0]===playing)+1)%playlist.length][0])
+$('#next').onclick=()=>show(playing==='profile'?'reel':playing==='reel'?['beat','7','3','1','sixty'][currentPart()]:playlist[(playlist.findIndex(f=>f[0]===playing)+1)%playlist.length][0])
 $('#close').onclick=()=>dlg.close()
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();if(document.activeElement===document.body)sourceButton?.focus({preventScroll:true});renderState()}
 vid.onerror=()=>{if(dlg.open&&vid.hasAttribute('src'))$('#problem').hidden=false}
 $('#retry').onclick=()=>show(playing)
-const parts=[[0,'同一拍'],[7,'雨中送达'],[13,'横屏叙事'],[17,'竖屏群像'],[23,'表盘运镜']]
+let parts=[];function setParts(id){$('#chapters').replaceChildren(); parts=id==='profile'?[[0,'开场'],[4,'职业经历'],[12,'复刻 SOP'],[24,'效果对比'],[32,'团队带教'],[48,'交付数据']]:[[0,'同一拍'],[7,'雨中送达'],[13,'横屏叙事'],[17,'竖屏群像'],[23,'表盘运镜']]
 parts.forEach(([sec,name])=>{
  const el=document.createElement('button')
  el.textContent='00:'+String(sec).padStart(2,'0')+' '+name
@@ -93,7 +95,7 @@ parts.forEach(([sec,name])=>{
  const request=++chapterRequest
  if(!vid.readyState)await new Promise(resolve=>vid.addEventListener('loadedmetadata',resolve,{once:true}))
  if(request!==chapterRequest||!dlg.open)return
- if(location.protocol.startsWith('http')&&(!vid.seekable.length||vid.seekable.end(0)<sec)&&!reelBuffer){
+ if(id==='reel'&&location.protocol.startsWith('http')&&(!vid.seekable.length||vid.seekable.end(0)<sec)&&!reelBuffer){
   try{
    const response=await fetch('reel.mp4')
    if(!response.ok)throw Error()
@@ -109,9 +111,10 @@ parts.forEach(([sec,name])=>{
 }
  $('#chapters').append(el)
 })
+}
 function currentPart(){return Math.max(0,parts.filter(p=>p[0]<=vid.currentTime+.01).length-1)}
 function markPart(){
- if(playing!=='reel'||!dlg.open)return
+ if(!['profile','reel'].includes(playing)||!dlg.open)return
  reelPosition=currentPart()
  select($$('#chapters button'),reelPosition)
 }
@@ -159,7 +162,7 @@ menu.onclick=()=>toggle(!bar.classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){toggle(false);menu.focus()}})
 $('#copyButton').onclick=async()=>{
- const el=$('#address'),msg=$('#copyButton span')
+ const el=$('#address span'),msg=$('#copyButton span')
  let ok=false
  try{await navigator.clipboard.writeText(el.textContent.trim());ok=true}catch{
  const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)
@@ -226,3 +229,18 @@ document.addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')re
  if(link){let r=link.getBoundingClientRect();link.style.translate=((e.clientX-r.left)/r.width-.5)*11+'px '+((e.clientY-r.top)/r.height-.5)*9+'px';link.onpointerleave=()=>link.style.translate=''}
 })
 
+
+;(()=>{const control=$('.tune')
+document.addEventListener('click',e=>{if(!control.contains(e.target))control.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&control.open){control.open=false;control.querySelector('summary').focus()}})
+$$('[data-step]').forEach(a=>a.onclick=()=>{$$('#tabs button')[Number(a.dataset.step)].click()})
+let id
+$('#copyPhone').onclick=async()=>{
+ const msg=$('#copyPhone span'),phone=$('#phone').getAttribute('href').slice(4)
+ let ok=false
+ try{await navigator.clipboard.writeText(phone);ok=true}catch{
+ const tmp=document.createElement('textarea');tmp.value=phone;tmp.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(tmp);tmp.select()
+ try{ok=document.execCommand('copy')}catch{}tmp.remove();$('#copyPhone').focus({preventScroll:true})}
+ msg.textContent=ok?'已复制':'请手动复制';clearTimeout(id);id=setTimeout(()=>msg.textContent='复制号码',2200)
+}
+})()
